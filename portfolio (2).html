@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michel Bispo — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#000000;
+    --bg-1:#07030f;
+    --bg-2:#0e0826;
+    --cyan:#00f0ff;
+    --magenta:#ff2e9a;
+    --violet:#7b2fff;
+    --amber:#ffd23f;
+    --text-hi:#f4f2ff;
+    --text-lo:#a29bd1;
+    --line:rgba(168,155,255,0.16);
+    --nav-bg:rgba(0,0,0,0.8);
+    --chip-bg:rgba(0,0,0,0.75);
+    --card-bg:rgba(255,255,255,0.02);
+    --star-color:#ffffff;
+    color-scheme:dark;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg-0);
+    color:var(--text-hi);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- starfield ---------- */
+  #stars{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(123,47,255,0.20), transparent 45%),
+      radial-gradient(ellipse at 80% 10%, rgba(0,240,255,0.14), transparent 40%),
+      radial-gradient(ellipse at 60% 80%, rgba(255,46,154,0.12), transparent 45%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1) 45%, var(--bg-2) 100%);
+    pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    border-radius:50%;
+    background:var(--star-color);
+    animation:twinkle linear infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15;}
+    50%{opacity:1;}
+  }
+
+  /* ---------- shooting stars ---------- */
+  .shooting-star{
+    position:fixed;
+    top:0; left:0;
+    width:2px; height:2px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.1);
+    z-index:2;
+    pointer-events:none;
+  }
+  .shooting-star::before{
+    content:'';
+    position:absolute;
+    top:50%; right:0;
+    width:120px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.9));
+    transform:translateY(-50%);
+  }
+  @keyframes shoot{
+    0%{ transform:translate(0,0); opacity:1; }
+    85%{ opacity:1; }
+    100%{ transform:translate(-420px, 320px); opacity:0; }
+  }
+
+  /* ---------- flying rocket ---------- */
+  .rocket-flyby{
+    position:fixed;
+    left:0; top:0;
+    z-index:5;
+    pointer-events:none;
+    width:56px; height:56px;
+    animation:rocketPass 16s ease-in infinite;
+    animation-delay:2s;
+  }
+  .rocket-flyby svg{
+    width:100%; height:100%;
+    filter:drop-shadow(0 0 10px rgba(0,240,255,0.5));
+  }
+  .rocket-flame{
+    transform-origin:30px 4px;
+    animation:flameFlicker .18s ease-in-out infinite alternate;
+  }
+  @keyframes flameFlicker{
+    0%{ transform:scaleY(1) scaleX(1); opacity:.95; }
+    100%{ transform:scaleY(1.35) scaleX(0.85); opacity:.7; }
+  }
+  @keyframes rocketPass{
+    0%{ transform:translate(-15vw, 112vh) rotate(-48deg); opacity:0; }
+    4%{ opacity:1; }
+    46%{ transform:translate(112vw, -18vh) rotate(-48deg); opacity:1; }
+    50%{ opacity:0; }
+    100%{ transform:translate(112vw, -18vh) rotate(-48deg); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .rocket-flyby{ display:none; }
+  }
+
+  /* ---------- flying saucers (UFOs) ---------- */
+  .ufo-flyby{
+    position:fixed;
+    left:0; top:0;
+    z-index:5;
+    pointer-events:none;
+    width:70px; height:44px;
+    animation:ufoPass 22s linear infinite;
+  }
+  .ufo-flyby.ufo-2{
+    width:46px; height:30px;
+    animation:ufoPass2 27s linear infinite;
+    animation-delay:9s;
+  }
+  .ufo-flyby svg{
+    width:100%; height:100%;
+    filter:drop-shadow(0 0 14px rgba(123,47,255,0.55));
+  }
+  .ufo-wobble{
+    animation:ufoWobble 2.4s ease-in-out infinite;
+  }
+  @keyframes ufoWobble{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-6px); }
+  }
+  .ufo-light{
+    animation:ufoBlink .9s steps(2) infinite;
+  }
+  .ufo-beam{
+    animation:beamPulse 1.6s ease-in-out infinite;
+    transform-origin:35px 30px;
+  }
+  @keyframes ufoBlink{
+    0%,100%{ opacity:1; } 50%{ opacity:.25; }
+  }
+  @keyframes beamPulse{
+    0%,100%{ opacity:.12; }
+    50%{ opacity:.32; }
+  }
+  @keyframes ufoPass{
+    0%{ transform:translate(-15vw, 20vh) rotate(-4deg); opacity:0; }
+    6%{ opacity:1; }
+    48%{ transform:translate(115vw, 12vh) rotate(3deg); opacity:1; }
+    52%{ opacity:0; }
+    100%{ transform:translate(115vw, 12vh) rotate(3deg); opacity:0; }
+  }
+  @keyframes ufoPass2{
+    0%{ transform:translate(120vw, 60vh) rotate(2deg); opacity:0; }
+    6%{ opacity:1; }
+    50%{ transform:translate(-20vw, 72vh) rotate(-3deg); opacity:1; }
+    54%{ opacity:0; }
+    100%{ transform:translate(-20vw, 72vh) rotate(-3deg); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ufo-flyby{ display:none; }
+  }
+
+  /* ---------- decorative planets & asteroids ---------- */
+  .deco-layer{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+  }
+  .planet{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(0.2px);
+  }
+  .planet.p1{
+    width:120px; height:120px;
+    top:8%; left:6%;
+    background:radial-gradient(circle at 32% 28%, #ffe27a, #ffb23f 55%, #a85e00 100%);
+    box-shadow:0 0 50px -6px rgba(255,178,63,0.45);
+    animation:driftY 9s ease-in-out infinite;
+  }
+  .planet.p2{
+    width:64px; height:64px;
+    bottom:10%; right:8%;
+    background:radial-gradient(circle at 30% 30%, #d6c9ff, #7b2fff 60%, #38126e 100%);
+    box-shadow:0 0 40px -6px rgba(123,47,255,0.55);
+    animation:driftY 7s ease-in-out infinite reverse;
+  }
+  .planet.ring::after{
+    content:'';
+    position:absolute;
+    left:50%; top:50%;
+    width:190%; height:34%;
+    border:2px solid rgba(0,240,255,0.45);
+    border-radius:50%;
+    transform:translate(-50%,-50%) rotate(-18deg);
+  }
+  @keyframes driftY{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-18px); }
+  }
+
+  .asteroid{
+    position:fixed;
+    width:5px; height:5px;
+    border-radius:50%;
+    background:var(--cyan);
+    opacity:.5;
+    z-index:1;
+    pointer-events:none;
+    animation:asteroidDrift linear infinite;
+  }
+  @keyframes asteroidDrift{
+    0%{ transform:translate(0,0); }
+    100%{ transform:translate(-60px, 140px); }
+  }
+
+  .satellite{
+    position:absolute;
+    top:26%; right:10%;
+    width:26px; height:26px;
+    z-index:1;
+    animation:satOrbit 16s linear infinite;
+    transform-origin:-90px 120px;
+    opacity:.8;
+  }
+  @keyframes satOrbit{ to{ transform:rotate(360deg); } }
+
+  @media (max-width:640px){
+    .planet.p1{ width:64px; height:64px; top:6%; left:4%; }
+    .planet.p2{ width:38px; height:38px; bottom:6%; right:5%; }
+    .satellite{ width:18px; height:18px; top:20%; right:6%; transform-origin:-58px 76px; }
+  }
+
+  /* HUD corner brackets */
+  .hud{
+    position:relative;
+  }
+  .hud::before, .hud::after,
+  .hud .hud-br, .hud .hud-bl{
+    content:'';
+    position:absolute;
+    width:16px; height:16px;
+    border-color:var(--cyan);
+    opacity:.55;
+  }
+  .hud::before{
+    top:10px; left:10px;
+    border-top:2px solid var(--cyan);
+    border-left:2px solid var(--cyan);
+  }
+  .hud::after{
+    top:10px; right:10px;
+    border-top:2px solid var(--magenta);
+    border-right:2px solid var(--magenta);
+  }
+  .hud .hud-bl{
+    bottom:10px; left:10px;
+    border-bottom:2px solid var(--magenta);
+    border-left:2px solid var(--magenta);
+  }
+  .hud .hud-br{
+    bottom:10px; right:10px;
+    border-bottom:2px solid var(--cyan);
+    border-right:2px solid var(--cyan);
+  }
+
+  /* section divider */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    padding:0 6vw;
+  }
+  .divider::before, .divider::after{
+    content:'';
+    flex:1;
+    max-width:200px;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--line), transparent);
+  }
+  .divider span{
+    width:8px; height:8px;
+    border-radius:2px;
+    background:var(--cyan);
+    transform:rotate(45deg);
+    box-shadow:0 0 14px 2px rgba(0,240,255,0.5);
+  }
+
+  section, header, footer{position:relative;z-index:1;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:50;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 6vw;
+    backdrop-filter:blur(10px);
+    background:linear-gradient(180deg, var(--nav-bg), transparent);
+  }
+  .nav-name{
+    font-family:'Orbitron', sans-serif;
+    font-size:13px;
+    letter-spacing:0.18em;
+    color:var(--text-lo);
+    text-transform:uppercase;
+  }
+  .nav-name b{color:var(--cyan); font-weight:700;}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-size:13px;
+    letter-spacing:0.05em;
+  }
+  .nav-links a{
+    color:var(--text-lo);
+    text-decoration:none;
+    transition:color .25s ease;
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--cyan);}
+
+  @media (max-width:640px){
+    nav{ padding:16px 4vw; }
+    .nav-name{ font-size:11px; letter-spacing:0.12em; }
+    .nav-links{ gap:12px; font-size:10.5px; letter-spacing:0.02em; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 6vw 60px;
+  }
+  @media (max-width:640px){
+    .hero{ padding:100px 6vw 40px; min-height:none; }
+  }
+  .eyebrow{
+    font-family:'Orbitron', sans-serif;
+    font-size:11px;
+    letter-spacing:0.35em;
+    color:var(--amber);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    opacity:.9;
+  }
+  .hero h1{
+    font-family:'Orbitron', sans-serif;
+    font-weight:900;
+    font-size:clamp(2.2rem, 7vw, 5.2rem);
+    line-height:1.05;
+    background:linear-gradient(100deg, var(--cyan) 0%, #fff 35%, var(--magenta) 70%, var(--violet) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    max-width:900px;
+    letter-spacing:0.01em;
+  }
+  .hero p.lead{
+    margin-top:22px;
+    max-width:560px;
+    color:var(--text-lo);
+    font-size:1.05rem;
+    line-height:1.6;
+  }
+  .hero-name-tag{
+    margin-top:8px;
+    font-family:'Orbitron', sans-serif;
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--text-lo);
+  }
+
+  /* ---------- astronaut stage ---------- */
+  .stage{
+    width:min(78vw, 420px);
+    height:min(78vw, 420px);
+    margin:38px auto 8px;
+    position:relative;
+    touch-action:none;
+  }
+  .orbit-ring{
+    position:absolute;
+    inset:0;
+    border:1px dashed var(--line);
+    border-radius:50%;
+    animation:spin 40s linear infinite;
+  }
+  .orbit-ring.r2{
+    inset:34px;
+    border-color:rgba(0,240,255,0.14);
+    animation-duration:26s;
+    animation-direction:reverse;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- tech orbit chips ---------- */
+  .chip-orbit{
+    position:absolute;
+    inset:0;
+    animation:spin 22s linear infinite;
+    pointer-events:none;
+  }
+  .chip-pos{
+    position:absolute;
+    top:-4px; left:50%;
+    transform:translateX(-50%);
+  }
+  .tech-chip{
+    display:inline-flex;
+    align-items:center;
+    padding:6px 13px;
+    border-radius:999px;
+    font-family:'Orbitron', sans-serif;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    white-space:nowrap;
+    background:var(--chip-bg);
+    backdrop-filter:blur(6px);
+    animation:spinReverse 22s linear infinite;
+  }
+  @keyframes spinReverse{ to{ transform:rotate(-360deg); } }
+  .tech-chip.html{ color:var(--magenta); border:1px solid rgba(255,46,154,0.5); box-shadow:0 0 16px -4px rgba(255,46,154,0.6); }
+  .tech-chip.css{ color:var(--cyan); border:1px solid rgba(0,240,255,0.5); box-shadow:0 0 16px -4px rgba(0,240,255,0.6); }
+  .tech-chip.py{ color:var(--amber); border:1px solid rgba(255,210,63,0.5); box-shadow:0 0 16px -4px rgba(255,210,63,0.6); }
+
+  #astro-wrap{
+    position:absolute;
+    left:50%; top:50%;
+    width:220px; height:220px;
+    margin-left:-110px; margin-top:-110px;
+    cursor:grab;
+    user-select:none;
+    -webkit-user-select:none;
+    filter:drop-shadow(0 0 30px rgba(0,240,255,0.25));
+  }
+  #astro-wrap:active{cursor:grabbing;}
+  #astro-wrap.floating{
+    animation:float 5.5s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform: translate(0,0) rotate(-4deg); }
+    50%{ transform: translate(0,-16px) rotate(4deg); }
+  }
+  .hint{
+    margin-top:10px;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--text-lo);
+    opacity:.8;
+  }
+  .hint b{color:var(--magenta);}
+
+  .scroll-cue{
+    margin-top:44px;
+    width:22px; height:36px;
+    border:2px solid var(--line);
+    border-radius:14px;
+    position:relative;
+  }
+  .scroll-cue::after{
+    content:'';
+    position:absolute;
+    top:6px; left:50%;
+    width:4px;height:8px;
+    margin-left:-2px;
+    background:var(--cyan);
+    border-radius:2px;
+    animation:cue 1.6s ease-in-out infinite;
+  }
+  @keyframes cue{ 0%{opacity:1; top:6px;} 70%{opacity:0; top:18px;} 100%{opacity:0; top:6px;} }
+
+  /* ---------- section shell ---------- */
+  .wrap{
+    max-width:1000px;
+    margin:0 auto;
+    padding:110px 6vw;
+  }
+  @media (max-width:640px){
+    .wrap{ padding:70px 6vw; }
+  }
+  .tag{
+    font-family:'Orbitron', sans-serif;
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .tag::before{
+    content:'';
+    width:26px;height:1px;
+    background:var(--cyan);
+  }
+  h2.title{
+    font-family:'Orbitron', sans-serif;
+    font-weight:700;
+    font-size:clamp(1.6rem, 4vw, 2.6rem);
+    margin-bottom:28px;
+    color:var(--text-hi);
+  }
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  @media (max-width:760px){ .grid-2{grid-template-columns:1fr; gap:32px;} }
+
+  p.body-text{
+    color:var(--text-lo);
+    font-size:1.05rem;
+    line-height:1.85;
+  }
+  p.body-text + p.body-text{margin-top:18px;}
+
+  .glow-card{
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:32px;
+    background:linear-gradient(160deg, rgba(123,47,255,0.08), rgba(0,240,255,0.03));
+    position:relative;
+    overflow:hidden;
+  }
+  .glow-card::before{
+    content:'';
+    position:absolute;
+    top:-40%; right:-40%;
+    width:70%; height:70%;
+    background:radial-gradient(circle, rgba(255,46,154,0.20), transparent 70%);
+    pointer-events:none;
+  }
+
+  /* ---------- skills ---------- */
+  .skills{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+    margin-top:10px;
+  }
+  @media (max-width:760px){ .skills{grid-template-columns:1fr;} }
+  .skill{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 22px;
+    background:var(--card-bg);
+    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .skill:hover{
+    transform:translateY(-6px);
+    border-color:var(--accent, var(--cyan));
+    box-shadow:0 14px 40px -18px var(--accent, var(--cyan));
+  }
+  .skill .sym{
+    font-family:'Orbitron', sans-serif;
+    font-size:1.6rem;
+    font-weight:900;
+    margin-bottom:14px;
+  }
+  .skill.html{--accent:#ff2e9a;} .skill.html .sym{color:#ff2e9a;}
+  .skill.css{--accent:#00f0ff;} .skill.css .sym{color:#00f0ff;}
+  .skill.py{--accent:#ffd23f;} .skill.py .sym{color:#ffd23f;}
+  .skill h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.05rem;
+    margin-bottom:8px;
+    color:var(--text-hi);
+  }
+  .skill p{
+    font-size:.9rem;
+    color:var(--text-lo);
+    line-height:1.6;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:80px 6vw 50px;
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+  footer .title{margin-bottom:14px;}
+  footer p.body-text{max-width:480px; margin:0 auto 30px;}
+  .links{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .links a{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 20px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    color:var(--text-hi);
+    text-decoration:none;
+    font-size:.9rem;
+    transition:all .25s ease;
+  }
+  .links a:hover, .links a:focus-visible{
+    border-color:var(--cyan);
+    box-shadow:0 0 24px -6px var(--cyan);
+    transform:translateY(-2px);
+  }
+  footer .foot-name{
+    margin-top:50px;
+    font-family:'Orbitron', sans-serif;
+    font-size:11px;
+    letter-spacing:0.3em;
+    color:var(--text-lo);
+    text-transform:uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important;}
+  }
+</style>
+</head>
+<body data-theme="dark">
+
+<div id="stars"></div>
+
+<div class="rocket-flyby" aria-hidden="true">
+  <svg viewBox="0 0 60 90" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="rocketBody" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c9c2ee"/>
+        <stop offset="100%" stop-color="#f4f2ff"/>
+      </linearGradient>
+      <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffd23f"/>
+        <stop offset="60%" stop-color="#ff2e9a"/>
+        <stop offset="100%" stop-color="transparent"/>
+      </linearGradient>
+    </defs>
+
+    <!-- flame -->
+    <ellipse class="rocket-flame" cx="30" cy="72" rx="7" ry="16" fill="url(#flameGrad)"/>
+
+    <!-- fins -->
+    <path d="M18 46 L4 66 L20 60 Z" fill="#ff2e9a"/>
+    <path d="M42 46 L56 66 L40 60 Z" fill="#00f0ff"/>
+
+    <!-- body -->
+    <path d="M30 4 C42 16 44 34 40 58 L20 58 C16 34 18 16 30 4 Z" fill="url(#rocketBody)"/>
+    <path d="M30 4 C42 16 44 34 40 58 L30 58 Z" fill="#a29bd1" opacity="0.35"/>
+
+    <!-- window -->
+    <circle cx="30" cy="28" r="8" fill="#0b0724"/>
+    <circle cx="30" cy="28" r="5.4" fill="#00f0ff"/>
+  </svg>
+</div>
+
+<div class="ufo-flyby" aria-hidden="true">
+  <svg viewBox="0 0 100 64" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ufoDome" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#eafcff"/>
+        <stop offset="100%" stop-color="#00f0ff"/>
+      </linearGradient>
+      <linearGradient id="ufoBody" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c9c2ee"/>
+        <stop offset="100%" stop-color="#7b2fff"/>
+      </linearGradient>
+      <linearGradient id="ufoBeam" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path class="ufo-beam" d="M35 30 L15 64 L55 64 Z" fill="url(#ufoBeam)"/>
+    <g class="ufo-wobble">
+      <ellipse cx="50" cy="34" rx="46" ry="10" fill="url(#ufoBody)"/>
+      <ellipse cx="50" cy="22" rx="20" ry="16" fill="url(#ufoDome)" opacity="0.9"/>
+      <circle class="ufo-light" cx="18" cy="34" r="3.2" fill="#ffd23f"/>
+      <circle class="ufo-light" cx="38" cy="38" r="3.2" fill="#ff2e9a" style="animation-delay:.2s"/>
+      <circle class="ufo-light" cx="62" cy="38" r="3.2" fill="#ffd23f" style="animation-delay:.4s"/>
+      <circle class="ufo-light" cx="82" cy="34" r="3.2" fill="#ff2e9a" style="animation-delay:.6s"/>
+    </g>
+  </svg>
+</div>
+
+<div class="ufo-flyby ufo-2" aria-hidden="true">
+  <svg viewBox="0 0 100 64" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="ufoDome2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fff4d6"/>
+        <stop offset="100%" stop-color="#ffd23f"/>
+      </linearGradient>
+      <linearGradient id="ufoBody2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe6f4"/>
+        <stop offset="100%" stop-color="#ff2e9a"/>
+      </linearGradient>
+      <linearGradient id="ufoBeam2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ff2e9a" stop-opacity="0.45"/>
+        <stop offset="100%" stop-color="#ff2e9a" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path class="ufo-beam" d="M35 30 L15 64 L55 64 Z" fill="url(#ufoBeam2)"/>
+    <g class="ufo-wobble">
+      <ellipse cx="50" cy="34" rx="46" ry="10" fill="url(#ufoBody2)"/>
+      <ellipse cx="50" cy="22" rx="20" ry="16" fill="url(#ufoDome2)" opacity="0.9"/>
+      <circle class="ufo-light" cx="18" cy="34" r="3.2" fill="#00f0ff"/>
+      <circle class="ufo-light" cx="38" cy="38" r="3.2" fill="#7b2fff" style="animation-delay:.2s"/>
+      <circle class="ufo-light" cx="62" cy="38" r="3.2" fill="#00f0ff" style="animation-delay:.4s"/>
+      <circle class="ufo-light" cx="82" cy="34" r="3.2" fill="#7b2fff" style="animation-delay:.6s"/>
+    </g>
+  </svg>
+</div>
+
+<nav>
+  <div class="nav-name">michel <b>//</b> dev</div>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#motivacao">Motivação</a>
+    <a href="#skills">Skills</a>
+    <a href="#contato">Contato</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="deco-layer">
+    <div class="planet p1 ring"></div>
+    <div class="planet p2"></div>
+    <svg class="satellite" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <rect x="16" y="16" width="8" height="8" rx="1.5" fill="#f4f2ff"/>
+      <rect x="4" y="17" width="10" height="6" rx="1" fill="#00f0ff" opacity="0.85"/>
+      <rect x="26" y="17" width="10" height="6" rx="1" fill="#ff2e9a" opacity="0.85"/>
+      <line x1="20" y1="12" x2="20" y2="16" stroke="#ffd23f" stroke-width="1.5"/>
+      <circle cx="20" cy="10" r="2" fill="#ffd23f"/>
+    </svg>
+  </div>
+  <div class="eyebrow">Missão em andamento</div>
+  <h1>Transformando curiosidade<br>em código</h1>
+  <p class="lead">Da lógica ao layout: iniciando a jornada no desenvolvimento de software, um projeto de cada vez.</p>
+  <div class="hero-name-tag">Michel Bispo</div>
+
+  <div class="stage" id="stage">
+    <div class="orbit-ring"></div>
+    <div class="orbit-ring r2"></div>
+    <div class="chip-orbit" style="animation-delay:0s">
+      <div class="chip-pos"><span class="tech-chip html">HTML</span></div>
+    </div>
+    <div class="chip-orbit" style="animation-delay:-7.333s">
+      <div class="chip-pos"><span class="tech-chip css">CSS</span></div>
+    </div>
+    <div class="chip-orbit" style="animation-delay:-14.666s">
+      <div class="chip-pos"><span class="tech-chip py">PYTHON</span></div>
+    </div>
+    <div id="astro-wrap" class="floating">
+      <svg viewBox="0 0 200 200" width="220" height="220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="visor" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#eafcff"/>
+            <stop offset="45%" stop-color="#7be8ff"/>
+            <stop offset="100%" stop-color="#00b4cc"/>
+          </radialGradient>
+          <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f4f2ff"/>
+            <stop offset="100%" stop-color="#c9c2ee"/>
+          </linearGradient>
+          <linearGradient id="pack" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff2e9a"/>
+            <stop offset="100%" stop-color="#7b2fff"/>
+          </linearGradient>
+        </defs>
+
+        <!-- backpack -->
+        <rect x="78" y="88" width="44" height="52" rx="10" fill="url(#pack)" opacity="0.9"/>
+
+        <!-- legs -->
+        <g id="leg-l">
+          <rect x="80" y="150" width="20" height="34" rx="9" fill="url(#suit)"/>
+          <rect x="76" y="178" width="28" height="14" rx="6" fill="#ff2e9a"/>
+        </g>
+        <g id="leg-r">
+          <rect x="100" y="150" width="20" height="34" rx="9" fill="url(#suit)"/>
+          <rect x="96" y="178" width="28" height="14" rx="6" fill="#00f0ff"/>
+        </g>
+
+        <!-- body -->
+        <rect x="66" y="98" width="68" height="62" rx="24" fill="url(#suit)"/>
+        <circle cx="100" cy="126" r="13" fill="#0b0724" opacity="0.85"/>
+        <circle cx="100" cy="126" r="7" fill="#ffd23f"/>
+
+        <!-- arms -->
+        <g id="arm-l">
+          <rect x="46" y="104" width="20" height="46" rx="10" fill="url(#suit)"/>
+          <circle cx="56" cy="150" r="11" fill="#7b2fff"/>
+        </g>
+        <g id="arm-r">
+          <rect x="134" y="104" width="20" height="46" rx="10" fill="url(#suit)"/>
+          <circle cx="144" cy="150" r="11" fill="#ff2e9a"/>
+        </g>
+
+        <!-- helmet -->
+        <circle cx="100" cy="70" r="42" fill="url(#suit)"/>
+        <circle cx="100" cy="70" r="42" fill="none" stroke="#00f0ff" stroke-width="2" opacity="0.5"/>
+        <ellipse cx="96" cy="66" rx="26" ry="24" fill="url(#visor)"/>
+        <circle cx="86" cy="56" r="6" fill="#ffffff" opacity="0.85"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hint">Toque, arraste e solte o astronauta — ele reage <b>na hora</b> ✦</div>
+  <div class="scroll-cue"></div>
+</header>
+
+<section id="sobre" class="wrap">
+  <div class="tag">Sobre mim</div>
+  <div class="grid-2">
+    <h2 class="title">Curioso da tecnologia,<br>em transição de rota.</h2>
+    <div class="glow-card hud"><span class="hud-bl"></span><span class="hud-br"></span>
+      <p class="body-text">Olá! Meu nome é Michel Bispo e sou um curioso da tecnologia em transição para o desenvolvimento de software. Atualmente, estou mergulhando de cabeça nos estudos de HTML, CSS e Python, construindo meus primeiros projetos práticos e desvendando a lógica de programação.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span></span></div>
+<section id="motivacao" class="wrap">
+  <div class="tag">Motivação</div>
+  <div class="grid-2">
+    <h2 class="title">Código como<br>ferramenta de criação.</h2>
+    <div class="glow-card hud"><span class="hud-bl"></span><span class="hud-br"></span>
+      <p class="body-text">Sou movido pela curiosidade e pelo desafio de transformar linhas de código em soluções visuais e funcionais. Meu objetivo atual é dominar as ferramentas fundamentais do Front-end e, em breve, dar os primeiros passos em frameworks modernos. Estou sempre aberto a aprender, colaborar e evoluir todos os dias.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span></span></div>
+<section id="skills" class="wrap">
+  <div class="tag">Ferramentas em órbita</div>
+  <h2 class="title">O que estou construindo agora</h2>
+  <div class="skills">
+    <div class="skill html hud"><span class="hud-bl"></span><span class="hud-br"></span>
+      <div class="sym">&lt;/&gt;</div>
+      <h3>HTML</h3>
+      <p>Estruturando páginas do zero e entendendo a semântica por trás de cada elemento.</p>
+    </div>
+    <div class="skill css hud"><span class="hud-bl"></span><span class="hud-br"></span>
+      <div class="sym">◆</div>
+      <h3>CSS</h3>
+      <p>Dando vida e identidade visual aos projetos, explorando layout, cor e animação.</p>
+    </div>
+    <div class="skill py hud"><span class="hud-bl"></span><span class="hud-br"></span>
+      <div class="sym">λ</div>
+      <h3>Python</h3>
+      <p>Treinando lógica de programação e resolução de problemas passo a passo.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="tag" style="justify-content:center;">Contato</div>
+  <h2 class="title">Vamos evoluir juntos</h2>
+  <p class="body-text">Aberto a trocas, colaborações e oportunidades para continuar aprendendo na prática.</p>
+  <div class="links">
+    <a href="https://github.com/Jovemduarte" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:pbmarlon14@gmail.com">E-mail</a>
+    <a href="https://www.instagram.com/euduartesz/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="foot-name">Michel Bispo · 2026</div>
+</footer>
+
+<script>
+  // starfield generation
+  (function(){
+    const field = document.getElementById('stars');
+    const count = window.innerWidth < 600 ? 70 : 130;
+    for(let i=0;i<count;i++){
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random()*2 + 0.6;
+      s.style.width = size+'px';
+      s.style.height = size+'px';
+      s.style.left = Math.random()*100+'%';
+      s.style.top = Math.random()*100+'%';
+      s.style.animationDuration = (2 + Math.random()*4)+'s';
+      s.style.animationDelay = (Math.random()*4)+'s';
+      field.appendChild(s);
+    }
+  })();
+
+  // drifting asteroid particles across the whole page
+  (function(){
+    const n = window.innerWidth < 600 ? 8 : 16;
+    for(let i=0;i<n;i++){
+      const a = document.createElement('div');
+      a.className = 'asteroid';
+      a.style.left = Math.random()*100+'vw';
+      a.style.top = (Math.random()*100)+'vh';
+      a.style.animationDuration = (14 + Math.random()*18)+'s';
+      a.style.animationDelay = (Math.random()*10)+'s';
+      a.style.opacity = (0.25 + Math.random()*0.35).toFixed(2);
+      document.body.appendChild(a);
+    }
+  })();
+
+  // occasional shooting stars
+  (function(){
+    function spawn(){
+      const s = document.createElement('div');
+      s.className = 'shooting-star';
+      const top = Math.random()*50;
+      const left = 55 + Math.random()*40;
+      s.style.top = top+'vh';
+      s.style.left = left+'vw';
+      s.style.animation = `shoot ${1 + Math.random()*0.6}s linear forwards`;
+      document.body.appendChild(s);
+      setTimeout(()=> s.remove(), 2000);
+    }
+    setInterval(spawn, 3200);
+    setTimeout(spawn, 900);
+  })();
+
+  // interactive astronaut: drag with inertia, snaps back to float
+  (function(){
+    const wrap = document.getElementById('astro-wrap');
+    const stage = document.getElementById('stage');
+    let dragging = false;
+    let originX = 0, originY = 0;
+    let curX = 0, curY = 0;
+    let lastX = 0, lastY = 0;
+    let vx = 0, vy = 0;
+    let rot = -4;
+    let raf = null;
+    let lastMoveT = 0;
+
+    function setTransform(x, y, r){
+      wrap.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`;
+    }
+
+    function pointerDown(e){
+      dragging = true;
+      wrap.classList.remove('floating');
+      cancelAnimationFrame(raf);
+      const p = (e.touches ? e.touches[0] : e);
+      originX = p.clientX;
+      originY = p.clientY;
+      lastX = p.clientX;
+      lastY = p.clientY;
+      lastMoveT = performance.now();
+      wrap.setPointerCapture && e.pointerId!==undefined && wrap.setPointerCapture(e.pointerId);
+    }
+
+    function pointerMove(e){
+      if(!dragging) return;
+      const p = (e.touches ? e.touches[0] : e);
+      const now = performance.now();
+      const dt = Math.max(now - lastMoveT, 1);
+      const dx = p.clientX - originX;
+      const dy = p.clientY - originY;
+
+      vx = (p.clientX - lastX) / dt * 16;
+      vy = (p.clientY - lastY) / dt * 16;
+      lastX = p.clientX; lastY = p.clientY; lastMoveT = now;
+
+      curX = dx; curY = dy;
+      rot = Math.max(-45, Math.min(45, dx * 0.25));
+      setTransform(curX, curY, rot);
+      e.preventDefault && e.preventDefault();
+    }
+
+    function pointerUp(){
+      if(!dragging) return;
+      dragging = false;
+      inertiaLoop();
+    }
+
+    function inertiaLoop(){
+      const bound = (stage.clientWidth/2) - 40;
+      function step(){
+        // spring pull toward center
+        const springX = -curX * 0.06;
+        const springY = -curY * 0.06;
+        vx += springX;
+        vy += springY;
+        vx *= 0.92;
+        vy *= 0.92;
+        curX += vx;
+        curY += vy;
+
+        if(curX > bound){ curX = bound; vx *= -0.5; }
+        if(curX < -bound){ curX = -bound; vx *= -0.5; }
+        if(curY > bound){ curY = bound; vy *= -0.5; }
+        if(curY < -bound){ curY = -bound; vy *= -0.5; }
+
+        rot += (0 - rot) * 0.03 + vx * 0.4;
+        rot = Math.max(-60, Math.min(60, rot));
+
+        setTransform(curX, curY, rot);
+
+        if(Math.abs(vx) > 0.06 || Math.abs(vy) > 0.06 || Math.abs(curX) > 0.5 || Math.abs(curY) > 0.5){
+          raf = requestAnimationFrame(step);
+        } else {
+          curX = 0; curY = 0; vx = 0; vy = 0; rot = -4;
+          wrap.style.transform = '';
+          wrap.classList.add('floating');
+        }
+      }
+      raf = requestAnimationFrame(step);
+    }
+
+    function tapWiggle(){
+      wrap.classList.remove('floating');
+      cancelAnimationFrame(raf);
+      curX = 0; curY = -6; vx = (Math.random()-0.5)*10; vy = -4; rot = (Math.random()-0.5)*40;
+      inertiaLoop();
+    }
+
+    wrap.addEventListener('pointerdown', pointerDown);
+    window.addEventListener('pointermove', pointerMove);
+    window.addEventListener('pointerup', pointerUp);
+    wrap.addEventListener('click', function(e){
+      if(Math.abs(vx) < 0.01 && Math.abs(vy) < 0.01){
+        tapWiggle();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
